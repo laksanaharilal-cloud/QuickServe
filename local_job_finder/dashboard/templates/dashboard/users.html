@@ -1,0 +1,53 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Users</h3>
+
+<table class="table table-bordered bg-white">
+
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for u in users %}
+        <tr>
+
+            <td>{{ u.user.username }}</td>
+            <td>{{ u.role }}</td>
+
+            <td>
+                {% if u.is_blocked %}
+                    <span class="badge bg-danger">Blocked</span>
+                {% else %}
+                    <span class="badge bg-success">Active</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if not u.is_blocked %}
+                    <a href="{% url 'dashboard:block_user' u.id %}"
+                       class="btn btn-danger btn-sm">
+                       Block
+                    </a>
+                {% else %}
+                    <a href="{% url 'dashboard:unblock_user' u.id %}"
+                       class="btn btn-success btn-sm">
+                       Unblock
+                    </a>
+                {% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

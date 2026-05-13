@@ -1,0 +1,17 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3>Edit Category</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="name"
+           value="{{ category.name }}"
+           class="form-control mb-3">
+
+    <button class="btn btn-success">Update</button>
+</form>
+
+{% endblock %}

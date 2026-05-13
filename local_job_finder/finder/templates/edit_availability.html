@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow-sm p-4">
+
+        <h4 class="mb-3">Edit Availability</h4>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label>Day</label>
+                    {{ form.day_of_week }}
+                </div>
+
+                <div class="col-md-4">
+                    <label>Start Time</label>
+                    {{ form.start_time }}
+                </div>
+
+                <div class="col-md-4">
+                    <label>End Time</label>
+                    {{ form.end_time }}
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-check">
+                        {{ form.is_available }}
+                        <label class="form-check-label">
+                            Available
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="btn btn-success mt-3">Update</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

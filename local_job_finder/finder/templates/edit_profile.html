@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:85vh;">
+
+    <div class="card shadow-lg p-5"
+         style="width:480px; border-radius:14px;">
+
+        <h3 class="text-center fw-bold mb-4">
+            Edit Profile
+        </h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- USER DETAILS -->
+            <h5 class="fw-semibold mb-3 text-center">
+                Account Information
+            </h5>
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ user_form.username }}
+                {{ user_form.username.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Email</label>
+                {{ user_form.email }}
+                {{ user_form.email.errors }}
+            </div>
+
+            <hr class="my-4">
+
+            <!-- PROFILE DETAILS -->
+            <h5 class="fw-semibold mb-3 text-center">
+                Personal Information
+            </h5>
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                {{ profile_form.name }}
+                {{ profile_form.name.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Phone Number</label>
+                {{ profile_form.phone }}
+                {{ profile_form.phone.errors }}
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success w-100 py-2">
+                Save Changes
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="{% url 'customer_dashboard' %}">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

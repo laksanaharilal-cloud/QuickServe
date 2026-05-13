@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-sm p-4"
+         style="max-width:600px; margin:auto; border-radius:14px;">
+
+        <h4 class="fw-bold mb-3">
+            Review for {{ booking.service.title }}
+        </h4>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- ⭐ STAR RATING -->
+            <label class="fw-semibold mb-2">Your Rating</label>
+
+            <div id="star-rating" class="mb-3">
+                <span class="star" data-value="1">☆</span>
+                <span class="star" data-value="2">☆</span>
+                <span class="star" data-value="3">☆</span>
+                <span class="star" data-value="4">☆</span>
+                <span class="star" data-value="5">☆</span>
+            </div>
+
+            {{ form.rating }}   <!-- hidden field -->
+
+            <!-- REVIEW TEXT -->
+            <div class="mb-3">
+                {{ form.review_text.label_tag }}
+                {{ form.review_text }}
+            </div>
+
+            <button class="btn btn-success">
+                Submit Review
+            </button>
+
+            <a href="{% url 'booking_history' booking.id %}"
+               class="btn btn-outline-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ⭐ STAR SCRIPT -->
+<script>
+
+const stars = document.querySelectorAll(".star");
+const ratingInput = document.getElementById("id_rating");
+
+stars.forEach(star => {
+
+    star.addEventListener("click", function () {
+
+        let value = this.getAttribute("data-value");
+        ratingInput.value = value;
+
+        stars.forEach(s => {
+            s.textContent = "☆";
+        });
+
+        for (let i = 0; i < value; i++) {
+            stars[i].textContent = "★";
+        }
+    });
+
+});
+
+</script>
+
+<style>
+.star {
+    font-size: 30px;
+    cursor: pointer;
+    color: gold;
+    margin-right: 5px;
+}
+</style>
+
+{% endblock %}

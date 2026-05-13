@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+    
+    <!-- ===== PROVIDER PROFILE CARD ===== -->
+    <div class="card shadow-sm border-0 mb-4"
+         style="border-radius:14px;">
+
+        <div class="card-body p-4">
+
+            <div class="row align-items-center">
+
+                <!-- PROFILE PHOTO -->
+                <div class="col-md-3 text-center mb-3 mb-md-0">
+
+                    {% if provider.profile_photo %}
+                        <img src="{{ provider.profile_photo.url }}"
+                             class="img-fluid rounded-circle shadow-sm"
+                             style="width:150px; height:150px; object-fit:cover;">
+                    {% else %}
+                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
+                             style="width:150px; height:150px;">
+                            <span class="text-muted">No Image</span>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- PROVIDER DETAILS -->
+                <div class="col-md-9">
+
+                    <h3 class="fw-bold mb-1">
+                        {{ provider.user.username }}
+                    </h3>
+
+                    <p class="mb-2 text-muted">
+                        Service Professional
+                    </p>
+
+                    <!-- RATING -->
+                    <h5 class="mb-3">
+
+                        {% if provider.total_completed_jobs > 0 %}
+                            ⭐ {{ provider.rating_average|floatformat:1 }} / 5
+                            <small class="text-muted">
+                                ({{ provider.total_completed_jobs }} completed jobs)
+                            </small>
+                        {% else %}
+                            ⭐ New Provider (No reviews yet)
+                        {% endif %}
+
+                    </h5>
+
+                    <p class="mb-2">
+                        <strong>Service Area:</strong>
+                        {{ provider.service_area }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- ===== END PROFILE CARD ===== -->
+
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <div class="card shadow-sm border-0 mb-4"
+         style="border-radius:14px;">
+
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-3">
+                About notificationrovider
+            </h5>
+
+            <p class="text-muted mb-0">
+                {{ provider.service_description|default:"No description provided." }}
+            </p>
+
+        </div>
+    </div>
+
+    <!-- ===== WORK IMAGES ===== -->
+    <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-3">Work Gallery</h5>
+
+            <div class="row">
+                {% for img in provider.work_images.all %}
+                    <div class="col-md-4 mb-3">
+                        <img src="{{ img.image.url }}"
+                            class="img-fluid rounded shadow-sm"
+                            style="height:200px; object-fit:cover;">
+                    </div>
+                {% empty %}
+                    <p class="text-muted">No work images uploaded yet.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+
+    <p>Total images: {{ provider.work_images.all|length }}</p>
+    <!-- ===== REVIEWS SECTION ===== -->
+    <div class="card shadow-sm border-0"
+         style="border-radius:14px;">
+
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-4">
+                Customer Reviews
+            </h5>
+
+            {% for review in reviews %}
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        {{ review.customer.username }}
+                    </strong>
+
+                    <span class="badge bg-warning text-dark">
+                        ⭐ {{ review.rating }}
+                    </span>
+
+                </div>
+
+                <p class="mt-2 mb-0 text-muted">
+                    {{ review.review_text }}
+                </p>
+
+            </div>
+            {% empty %}
+                <p class="text-muted">
+                    No reviews yet.
+                </p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

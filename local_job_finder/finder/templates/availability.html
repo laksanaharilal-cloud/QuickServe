@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- PAGE TITLE -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">My Availability</h3>
+    </div>
+
+    <!-- ADD FORM CARD -->
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h5 class="mb-3">Add Availability</h5>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label">Day</label>
+                    {{ form.day_of_week }}
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Start Time</label>
+                    {{ form.start_time }}
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">End Time</label>
+                    {{ form.end_time }}
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <div class="form-check">
+                        {{ form.is_available }}
+                        <label class="form-check-label">
+                            Available
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-md-1 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">
+                        Add
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- EXISTING SCHEDULE -->
+    <div class="card shadow-sm p-4">
+
+        <h5 class="mb-3">Your Schedule</h5>
+
+        <table class="table table-bordered align-middle text-center">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Day</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in schedules %}
+                <tr>
+                    <td>{{ s.get_day_of_week_display }}</td>
+                    <td>{{ s.start_time }}</td>
+                    <td>{{ s.end_time }}</td>
+
+                    <td>
+                        {% if s.is_available %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Unavailable</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- 🔥 NEW ACTION COLUMN -->
+                    <td>
+                        <a href="{% url 'edit_availability' s.id %}"
+                        class="btn btn-warning btn-sm">
+                        Edit
+                        </a>
+
+                        <a href="{% url 'delete_availability' s.id %}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete this schedule?');">
+                        Delete
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

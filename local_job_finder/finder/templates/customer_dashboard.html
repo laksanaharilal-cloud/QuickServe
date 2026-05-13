@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <div class="row" style="min-height:85vh;">
+
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <div class="col-md-3 col-lg-2 bg-light border-end p-4">
+
+            <h5 class="fw-bold mb-4">
+                Hello, {{ request.user.username }}
+            </h5>
+
+            <ul class="nav flex-column">
+
+                <li class="nav-item mb-2">
+                    <a href="{% url 'customer_dashboard' %}"
+                       class="nav-link text-dark fw-semibold">
+                        🏠 Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a href="{% url 'edit_profile' %}"
+                       class="nav-link text-dark">
+                        👤 Edit Profile
+                    </a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a href="{% url 'address_list' %}"
+                       class="nav-link text-dark">
+                        📍 My Addresses
+                    </a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a href="{% url 'service_list' %}"
+                       class="nav-link text-dark">
+                        🔧 Services
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a href="{% url 'customer_booking' %}"
+                       class="nav-link text-dark">
+                            📅My Bookings
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        <!-- ================= END SIDEBAR ================= -->
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <div class="col-md-9 col-lg-10 p-5">
+
+            <h3 class="fw-bold mb-4">
+                Customer Dashboard
+            </h3>
+
+            <!-- ===== PROFILE SUMMARY ===== -->
+            <div class="card shadow-sm p-4 mb-4" style="border-radius:12px;">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="fw-semibold mb-0">My Profile</h5>
+
+                    <a href="{% url 'edit_profile' %}"
+                       class="btn btn-outline-primary btn-sm">
+                        Edit
+                    </a>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Name:</strong> {{ profile.name }}</p>
+                        <p><strong>Username:</strong> {{ request.user.username }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p><strong>Email:</strong> {{ request.user.email }}</p>
+                        <p><strong>Phone:</strong> {{ profile.phone }}</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- ===== END PROFILE ===== -->
+
+
+            <!-- ===== BOOKING HISTORY ===== -->
+            <div class="card shadow-sm p-4" style="border-radius:12px;">
+
+                <h5 class="fw-semibold mb-3">
+                    My Bookings
+                </h5>
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <p class="text-muted mb-0">
+                        View all your service bookings and their status.
+                    </p>
+
+                    <a href="{% url 'customer_booking' %}"
+                    class="btn btn-primary">
+                        📅 Go to My Bookings
+                    </a>
+
+                </div>
+
+            </div>
+            <!-- ===== END BOOKING HISTORY ===== -->
+
+        </div>
+        <!-- ================= END MAIN ================= -->
+
+    </div>
+</div>
+
+{% endblock %}

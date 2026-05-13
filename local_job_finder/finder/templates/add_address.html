@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:85vh;">
+
+<div class="card shadow-lg p-5" style="width:500px; border-radius:14px;">
+
+<h3 class="text-center fw-bold mb-4">
+    {% if edit_mode %}
+        Edit Address
+    {% else %}
+        Add New Address
+    {% endif %}
+</h3>
+
+<form method="post">
+{% csrf_token %}
+
+<!-- Address Line -->
+<div class="mb-3">
+    <label class="form-label">Address Line</label>
+    {{ form.address_line }}
+    {{ form.address_line.errors }}
+</div>
+
+<!-- City -->
+<div class="mb-3">
+    <label class="form-label">City</label>
+    {{ form.city }}
+</div>
+
+<!-- State -->
+<div class="mb-3">
+    <label class="form-label">State</label>
+    {{ form.state }}
+</div>
+
+<!-- Pincode -->
+<div class="mb-3">
+    <label class="form-label">Pincode</label>
+    {{ form.pincode }}
+</div>
+
+<!-- Default Address -->
+<div class="form-check mb-4">
+    {{ form.is_default }}
+    <label class="form-check-label">
+        Set as Default Address
+    </label>
+</div>
+
+<button type="submit" class="btn btn-primary w-100 py-2">
+    {% if edit_mode %}
+        Update Address
+    {% else %}
+        Save Address
+    {% endif %}
+</button>
+
+</form>
+
+<div class="text-center mt-3">
+    <a href="{% url 'customer_dashboard' %}">
+        ← Back to Dashboard
+    </a>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

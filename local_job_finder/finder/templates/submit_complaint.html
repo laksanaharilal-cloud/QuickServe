@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-sm p-4"
+         style="max-width:650px; margin:auto; border-radius:14px;">
+
+        <!-- TITLE -->
+        <h4 class="fw-bold mb-3 text-center">
+            Raise Complaint
+        </h4>
+
+        <hr>
+
+        <!-- BOOKING INFO -->
+        <div class="mb-4">
+            <p class="mb-1">
+                <strong>Service:</strong>
+                {{ booking.service.title }}
+            </p>
+
+            <p class="mb-1">
+                <strong>Provider:</strong>
+                {{ booking.provider.user.username }}
+            </p>
+
+            <p class="text-muted mb-0">
+                Booking #{{ booking.id }}
+            </p>
+        </div>
+
+        <!-- FORM -->
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                {{ form.as_p }}
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="d-flex justify-content-between">
+
+                <a href="{% url 'booking_history' booking.id %}"
+                   class="btn btn-outline-secondary">
+                    ← Back
+                </a>
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Submit Complaint
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

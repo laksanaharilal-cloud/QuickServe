@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm p-4">
+        <h4>Edit Description</h4>
+
+        <!-- IMAGE PREVIEW -->
+        <div class="mb-3 text-center">
+            <img src="{{ image.image.url }}"
+                 style="height:200px; object-fit:cover;"
+                 class="rounded shadow-sm">
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <input type="text"
+                       name="description"
+                       value="{{ image.description }}"
+                       class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Update
+            </button>
+
+            <a href="{% url 'upload_work_image' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

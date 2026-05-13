@@ -1,0 +1,28 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3>Add Pricing Policy</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Category</label>
+    <select name="category" class="form-control mb-3">
+        {% for cat in categories %}
+        <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Commission %</label>
+    <input type="number" step="0.01" name="commission"
+           class="form-control mb-3">
+
+    <label>Platform Fee</label>
+    <input type="number" step="0.01" name="fee"
+           class="form-control mb-3">
+
+    <button class="btn btn-success">Save</button>
+</form>
+
+{% endblock %}

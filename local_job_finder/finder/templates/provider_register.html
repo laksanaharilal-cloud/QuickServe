@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:85vh;">
+
+<div class="card shadow-lg p-5" style="width:450px; border-radius:14px;">
+
+<h3 class="text-center fw-bold mb-4">
+    Provider Registration
+</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<!-- ================= USER DETAILS ================= -->
+
+<div class="mb-3">
+    <label class="form-label">Username</label>
+    {{ user_form.username }}
+    {{ user_form.username.errors }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Email</label>
+    {{ user_form.email }}
+    {{ user_form.email.errors }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Password</label>
+    {{ user_form.password1 }}
+    {{ user_form.password1.errors }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Confirm Password</label>
+    {{ user_form.password2 }}
+    {{ user_form.password2.errors }}
+</div>
+
+<hr class="my-4">
+
+<h5 class="fw-semibold text-center mb-3">
+    Provider Details
+</h5>
+
+<!-- ================= PROVIDER DETAILS ================= -->
+
+<div class="mb-3">
+    <label class="form-label">Profile Photo</label>
+    {{ profile_form.profile_photo }}
+    {{ profile_form.profile_photo.errors }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Identity Proof</label>
+    {{ profile_form.id_proof }}
+    {{ profile_form.id_proof.errors }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Service Description</label>
+    {{ profile_form.service_description }}
+    {{ profile_form.service_description.errors }}
+</div>
+
+<div class="mb-4">
+    <label class="form-label">Service Area</label>
+    {{ profile_form.service_area }}
+    {{ profile_form.service_area.errors }}
+</div>
+
+<button type="submit" class="btn btn-success w-100 py-2">
+    Register
+</button>
+
+</form>
+
+<div class="text-center mt-3">
+    Already have an account?
+    <a href="{% url 'user_login' %}">Login</a>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

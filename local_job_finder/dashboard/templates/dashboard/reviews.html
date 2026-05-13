@@ -1,0 +1,48 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Customer Reviews</h3>
+
+<table class="table table-bordered bg-white">
+
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Provider</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for r in reviews %}
+        <tr>
+
+            <td>{{ r.customer.username }}</td>
+            <td>{{ r.provider.user.username }}</td>
+
+            <!-- ⭐ Rating stars -->
+            <td>
+                {% for i in "12345" %}
+                    {% if forloop.counter <= r.rating %}
+                        ⭐
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+                ({{ r.rating }}/5)
+            </td>
+
+            <td>{{ r.comment }}</td>
+
+            <td>{{ r.created_at|date:"d M Y" }}</td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

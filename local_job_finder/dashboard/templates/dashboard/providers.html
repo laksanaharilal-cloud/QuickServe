@@ -1,0 +1,60 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Service Providers</h3>
+
+<table class="table table-bordered bg-white">
+
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for provider in providers %}
+        <tr>
+            <td>{{ provider.user.username }}</td>
+
+            <!-- ✅ STATUS COLUMN -->
+            <td>
+                {% if provider.approval_status == "pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% elif provider.approval_status == "approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+
+            <!-- ✅ ACTION COLUMN -->
+            <td>
+                {% if provider.approval_status == "pending" %}
+
+                    <a href="{% url 'dashboard:approve_provider' provider.id %}"
+                       class="btn btn-success btn-sm">
+                       Approve
+                    </a>
+
+                    <a href="{% url 'dashboard:reject_provider' provider.id %}"
+                       class="btn btn-danger btn-sm">
+                       Reject
+                    </a>
+
+                {% else %}
+
+                    <span class="text-muted">No Action</span>
+
+                {% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

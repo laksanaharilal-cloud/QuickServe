@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm p-4" style="border-radius:12px;">
+
+                <h4 class="fw-bold mb-4 text-center">
+                    Add New Service
+                </h4>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                    <div class="row mb-3 align-items-center">
+
+                        <!-- LABEL -->
+                        <label class="col-md-4 col-form-label fw-semibold">
+                            {{ field.label }}
+                        </label>
+
+                        <!-- INPUT -->
+                        <div class="col-md-8">
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="text-danger small">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                    {% endfor %}
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary px-4">
+                            Add Service
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

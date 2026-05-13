@@ -1,0 +1,1617 @@
+[
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "admin",
+    "model": "logentry"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "auth",
+    "model": "group"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "auth",
+    "model": "permission"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "auth",
+    "model": "user"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "contenttypes",
+    "model": "contenttype"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "sessions",
+    "model": "session"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "address"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "availabilityschedule"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "booking"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "bookingstatushistory"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "complaint"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "pricingpolicy"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "providerprofile"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "review"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "service"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "servicecategory"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "userprofile"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "finder",
+    "model": "notification"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "gvw7th1ip7m0s2svi13obbe6ezbt3na6",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQRO_iGllk4y8lPWew1t41DiBbipMKcXcSKQWUM-_NvEXAdSlh7TyHicRFaHH67SKmJ9cd0APrvcnU6jJPUe6KPGiXt0b8uh7u30HBXrY1cEJvrVOYwao8OEUeNYBNbAjH5FN2ZDKMjDyAwS3oc7QanTKWKYvPF_ZDOH8:1w4Isg:4RsYXXkAIyvo4Q6G-kPyx_CblYod7iodUZrPwE0LsnA",
+    "expire_date": "2026-03-22T14:00:14.151Z"
+  }
+},
+{
+  "model": "finder.servicecategory",
+  "pk": 1,
+  "fields": {
+    "name": "Electrician",
+    "description": "Electric repair",
+    "is_active": true
+  }
+},
+{
+  "model": "finder.service",
+  "pk": 1,
+  "fields": {
+    "provider": 1,
+    "category": 1,
+    "title": "House wiring",
+    "description": "Complete house wiring service including new electrical wiring, rewiring, switchboard installation, and safe power connections for residential buildings.",
+    "base_price": "500.00",
+    "price_type": "fixed",
+    "service_area": "boston",
+    "is_active": true,
+    "created_at": "2026-03-10T13:00:32.225Z"
+  }
+},
+{
+  "model": "finder.pricingpolicy",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "commission_percentage": "10.00",
+    "platform_fee": "50.00"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "add_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "change_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "delete_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "view_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "add_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "change_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "delete_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "view_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "add_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "change_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "delete_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "view_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add user",
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "codename": "add_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change user",
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "codename": "change_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete user",
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "codename": "delete_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view user",
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "codename": "view_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "add_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "change_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "delete_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "view_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "add_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "change_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "delete_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "view_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add service category",
+    "content_type": [
+      "finder",
+      "servicecategory"
+    ],
+    "codename": "add_servicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change service category",
+    "content_type": [
+      "finder",
+      "servicecategory"
+    ],
+    "codename": "change_servicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete service category",
+    "content_type": [
+      "finder",
+      "servicecategory"
+    ],
+    "codename": "delete_servicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view service category",
+    "content_type": [
+      "finder",
+      "servicecategory"
+    ],
+    "codename": "view_servicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add address",
+    "content_type": [
+      "finder",
+      "address"
+    ],
+    "codename": "add_address"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change address",
+    "content_type": [
+      "finder",
+      "address"
+    ],
+    "codename": "change_address"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete address",
+    "content_type": [
+      "finder",
+      "address"
+    ],
+    "codename": "delete_address"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view address",
+    "content_type": [
+      "finder",
+      "address"
+    ],
+    "codename": "view_address"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add booking",
+    "content_type": [
+      "finder",
+      "booking"
+    ],
+    "codename": "add_booking"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change booking",
+    "content_type": [
+      "finder",
+      "booking"
+    ],
+    "codename": "change_booking"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete booking",
+    "content_type": [
+      "finder",
+      "booking"
+    ],
+    "codename": "delete_booking"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view booking",
+    "content_type": [
+      "finder",
+      "booking"
+    ],
+    "codename": "view_booking"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add booking status history",
+    "content_type": [
+      "finder",
+      "bookingstatushistory"
+    ],
+    "codename": "add_bookingstatushistory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change booking status history",
+    "content_type": [
+      "finder",
+      "bookingstatushistory"
+    ],
+    "codename": "change_bookingstatushistory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete booking status history",
+    "content_type": [
+      "finder",
+      "bookingstatushistory"
+    ],
+    "codename": "delete_bookingstatushistory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view booking status history",
+    "content_type": [
+      "finder",
+      "bookingstatushistory"
+    ],
+    "codename": "view_bookingstatushistory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add complaint",
+    "content_type": [
+      "finder",
+      "complaint"
+    ],
+    "codename": "add_complaint"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change complaint",
+    "content_type": [
+      "finder",
+      "complaint"
+    ],
+    "codename": "change_complaint"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete complaint",
+    "content_type": [
+      "finder",
+      "complaint"
+    ],
+    "codename": "delete_complaint"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view complaint",
+    "content_type": [
+      "finder",
+      "complaint"
+    ],
+    "codename": "view_complaint"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add provider profile",
+    "content_type": [
+      "finder",
+      "providerprofile"
+    ],
+    "codename": "add_providerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change provider profile",
+    "content_type": [
+      "finder",
+      "providerprofile"
+    ],
+    "codename": "change_providerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete provider profile",
+    "content_type": [
+      "finder",
+      "providerprofile"
+    ],
+    "codename": "delete_providerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view provider profile",
+    "content_type": [
+      "finder",
+      "providerprofile"
+    ],
+    "codename": "view_providerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add availability schedule",
+    "content_type": [
+      "finder",
+      "availabilityschedule"
+    ],
+    "codename": "add_availabilityschedule"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change availability schedule",
+    "content_type": [
+      "finder",
+      "availabilityschedule"
+    ],
+    "codename": "change_availabilityschedule"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete availability schedule",
+    "content_type": [
+      "finder",
+      "availabilityschedule"
+    ],
+    "codename": "delete_availabilityschedule"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view availability schedule",
+    "content_type": [
+      "finder",
+      "availabilityschedule"
+    ],
+    "codename": "view_availabilityschedule"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add review",
+    "content_type": [
+      "finder",
+      "review"
+    ],
+    "codename": "add_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change review",
+    "content_type": [
+      "finder",
+      "review"
+    ],
+    "codename": "change_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete review",
+    "content_type": [
+      "finder",
+      "review"
+    ],
+    "codename": "delete_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view review",
+    "content_type": [
+      "finder",
+      "review"
+    ],
+    "codename": "view_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add service",
+    "content_type": [
+      "finder",
+      "service"
+    ],
+    "codename": "add_service"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change service",
+    "content_type": [
+      "finder",
+      "service"
+    ],
+    "codename": "change_service"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete service",
+    "content_type": [
+      "finder",
+      "service"
+    ],
+    "codename": "delete_service"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view service",
+    "content_type": [
+      "finder",
+      "service"
+    ],
+    "codename": "view_service"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add pricing policy",
+    "content_type": [
+      "finder",
+      "pricingpolicy"
+    ],
+    "codename": "add_pricingpolicy"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change pricing policy",
+    "content_type": [
+      "finder",
+      "pricingpolicy"
+    ],
+    "codename": "change_pricingpolicy"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete pricing policy",
+    "content_type": [
+      "finder",
+      "pricingpolicy"
+    ],
+    "codename": "delete_pricingpolicy"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view pricing policy",
+    "content_type": [
+      "finder",
+      "pricingpolicy"
+    ],
+    "codename": "view_pricingpolicy"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add user profile",
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "codename": "add_userprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change user profile",
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "codename": "change_userprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete user profile",
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "codename": "delete_userprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view user profile",
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "codename": "view_userprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add notification",
+    "content_type": [
+      "finder",
+      "notification"
+    ],
+    "codename": "add_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change notification",
+    "content_type": [
+      "finder",
+      "notification"
+    ],
+    "codename": "change_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete notification",
+    "content_type": [
+      "finder",
+      "notification"
+    ],
+    "codename": "delete_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view notification",
+    "content_type": [
+      "finder",
+      "notification"
+    ],
+    "codename": "view_notification"
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$bCyuYaTCB9n3A7RXtr11CK$KQxuUsh2YvS9RmIjRz4Lx0zG/SHjsotH+CVwbsXxkbQ=",
+    "last_login": "2026-03-20T15:30:09.811Z",
+    "is_superuser": true,
+    "username": "finderadmin",
+    "first_name": "",
+    "last_name": "",
+    "email": "finderadmin@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-03-07T13:10:32Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$dfJPgYA8MnaddETu3Z70Fv$I+uMm9ehcG5SVa9dCCEJOl06usa0A8brerykjZOx2r4=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "customer1",
+    "first_name": "",
+    "last_name": "",
+    "email": "customer1@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-07T13:23:49Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$SqJwOjETyQhZLfnKnvEQ1z$TkfmTwh/nasYoBvK4/v7i1Koh3PjUn8Pw4yjC43JnsY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "provider1",
+    "first_name": "",
+    "last_name": "",
+    "email": "provider1@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-07T13:26:27Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$8FzWlTWUNvQwI1t32j17Yv$iPhMmo2C+RguEV05Ya55roV7kwUWSJldQYaSdadP0lQ=",
+    "last_login": "2026-03-22T13:30:14.136Z",
+    "is_superuser": false,
+    "username": "Clara@123",
+    "first_name": "",
+    "last_name": "",
+    "email": "clara123@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-08T15:35:03Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$SCApuL9ZEr7EOZ9lEdfg0n$LDuQHSzXgw3clYnmdtxbsczCtTk60XSyO2M/CFagozc=",
+    "last_login": "2026-03-21T13:38:09.283Z",
+    "is_superuser": false,
+    "username": "Andrea@123",
+    "first_name": "",
+    "last_name": "",
+    "email": "andrea123@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-08T16:16:55Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "finder.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "customer1"
+    ],
+    "name": "Alen",
+    "phone": "273452548",
+    "role": "customer",
+    "created_at": "2026-03-07T13:24:07.052Z"
+  }
+},
+{
+  "model": "finder.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "Clara@123"
+    ],
+    "name": "Clara Harry",
+    "phone": "564365187",
+    "role": "customer",
+    "created_at": "2026-03-08T15:35:04.701Z"
+  }
+},
+{
+  "model": "finder.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "Andrea@123"
+    ],
+    "name": "",
+    "phone": "",
+    "role": "provider",
+    "created_at": "2026-03-08T16:16:56.189Z"
+  }
+},
+{
+  "model": "finder.address",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "Clara@123"
+    ],
+    "address_line": "243 maple street, Apartment 3B",
+    "city": "boston",
+    "state": "massachustts",
+    "pincode": "21432",
+    "latitude": null,
+    "longitude": null,
+    "is_default": true
+  }
+},
+{
+  "model": "finder.providerprofile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "Andrea@123"
+    ],
+    "id_proof": "id_proofs/download_2.jpg",
+    "profile_photo": "profile_photos/download_3.jpg",
+    "service_description": "i ma electrician with 2 years experience.",
+    "service_area": "new jersey",
+    "approval_status": "approved",
+    "is_verified": false,
+    "rating_average": 4.0,
+    "total_completed_jobs": 1
+  }
+},
+{
+  "model": "finder.booking",
+  "pk": 5,
+  "fields": {
+    "customer": [
+      "Clara@123"
+    ],
+    "provider": 1,
+    "service": 1,
+    "address": 2,
+    "booking_date": "2026-03-19",
+    "booking_time": "07:44:00",
+    "status": "pending",
+    "total_amount": "500.00",
+    "created_at": "2026-03-16T14:12:48.665Z"
+  }
+},
+{
+  "model": "finder.booking",
+  "pk": 6,
+  "fields": {
+    "customer": [
+      "Clara@123"
+    ],
+    "provider": 1,
+    "service": 1,
+    "address": 2,
+    "booking_date": "2026-03-18",
+    "booking_time": "19:04:00",
+    "status": "rejected",
+    "total_amount": "500.00",
+    "created_at": "2026-03-17T11:34:37.004Z"
+  }
+},
+{
+  "model": "finder.booking",
+  "pk": 7,
+  "fields": {
+    "customer": [
+      "Clara@123"
+    ],
+    "provider": 1,
+    "service": 1,
+    "address": 2,
+    "booking_date": "2026-03-21",
+    "booking_time": "19:06:00",
+    "status": "completed",
+    "total_amount": "500.00",
+    "created_at": "2026-03-17T12:36:31.148Z"
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 3,
+  "fields": {
+    "booking": 7,
+    "status": "accepted",
+    "updated_at": "2026-03-17T13:19:58.863Z",
+    "updated_by": [
+      "Andrea@123"
+    ]
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 4,
+  "fields": {
+    "booking": 6,
+    "status": "rejected",
+    "updated_at": "2026-03-17T13:20:12.912Z",
+    "updated_by": [
+      "Andrea@123"
+    ]
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 5,
+  "fields": {
+    "booking": 7,
+    "status": "in_progress",
+    "updated_at": "2026-03-17T13:20:17.457Z",
+    "updated_by": [
+      "Andrea@123"
+    ]
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 6,
+  "fields": {
+    "booking": 7,
+    "status": "completed",
+    "updated_at": "2026-03-17T13:20:20.941Z",
+    "updated_by": [
+      "Andrea@123"
+    ]
+  }
+},
+{
+  "model": "finder.review",
+  "pk": 2,
+  "fields": {
+    "booking": 7,
+    "customer": [
+      "Clara@123"
+    ],
+    "provider": 1,
+    "rating": 4,
+    "review_text": "",
+    "created_at": "2026-03-21T09:52:12.674Z"
+  }
+},
+{
+  "model": "finder.notification",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "Andrea@123"
+    ],
+    "message": "Clara@123 booked House wiring",
+    "booking": 6,
+    "is_read": true,
+    "created_at": "2026-03-17T11:34:37.015Z"
+  }
+},
+{
+  "model": "finder.notification",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "Andrea@123"
+    ],
+    "message": "Clara@123 booked House wiring",
+    "booking": 7,
+    "is_read": true,
+    "created_at": "2026-03-17T12:36:31.201Z"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-03-07T13:16:04.267Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "servicecategory"
+    ],
+    "object_id": "1",
+    "object_repr": "Electrician",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-03-07T13:19:05.566Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "object_id": "1",
+    "object_repr": "finderadmin",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-03-07T13:22:01.564Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "object_id": "1",
+    "object_repr": "finderadmin",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-03-07T13:23:50.428Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "customer1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-03-07T13:24:07.058Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "userprofile"
+    ],
+    "object_id": "2",
+    "object_repr": "customer1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-03-07T13:26:27.911Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "provider1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-03-08T15:34:11.597Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "4",
+    "object_repr": "Clara@123",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-03-10T06:23:33.976Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "providerprofile"
+    ],
+    "object_id": "1",
+    "object_repr": "Andrea@123",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Approval status\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2026-03-11T13:33:06.047Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "address"
+    ],
+    "object_id": "1",
+    "object_repr": "245 Maple street,Apartment 3B, boston - Clara@123",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2026-03-13T09:39:02.767Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "booking"
+    ],
+    "object_id": "1",
+    "object_repr": "Booking #1",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2026-03-13T09:39:32.611Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "booking"
+    ],
+    "object_id": "2",
+    "object_repr": "Booking #2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2026-03-13T10:30:48.444Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "pricingpolicy"
+    ],
+    "object_id": "1",
+    "object_repr": "PricingPolicy object (1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2026-03-14T08:24:43.315Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "1",
+    "object_repr": "finderadmin",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2026-03-14T15:36:00.266Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "6",
+    "object_repr": "Andrea@123",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2026-03-14T15:36:10.421Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "5",
+    "object_repr": "Clara@123",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2026-03-14T15:36:25.531Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "customer1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2026-03-14T15:36:42.648Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "1",
+    "object_repr": "finderadmin",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2026-03-14T15:36:59.991Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "provider1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2026-03-14T15:39:58.489Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "provider1",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2026-03-16T11:46:07.255Z",
+    "user": [
+      "finderadmin"
+    ],
+    "content_type": [
+      "finder",
+      "providerprofile"
+    ],
+    "object_id": "1",
+    "object_repr": "Andrea@123",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Rating average\", \"Total completed jobs\"]}}]"
+  }
+}
+]

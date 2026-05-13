@@ -1,0 +1,53 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Welcome, {{ request.user.username }}</h3>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Total Users</h6>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Customers</h6>
+            <h3>{{ total_customers }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Providers</h6>
+            <h3>{{ total_providers }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm bg-warning text-dark">
+            <h6>Pending Providers</h6>
+            <h3>{{ pending_providers }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Total Bookings</h6>
+            <h3>{{ total_bookings }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Categories</h6>
+            <h3>{{ total_categories }}</h3>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

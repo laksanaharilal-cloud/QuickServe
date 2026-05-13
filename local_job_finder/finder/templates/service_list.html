@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- PAGE TITLE -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Available Services</h2>
+        <p class="text-muted">
+            Total services: {{ services|length }}
+        </p>
+    </div>
+
+
+    <!-- ================= SEARCH CARD ================= -->
+    <div class="card shadow-sm mb-5" style="border-radius:12px;">
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-3">Search Services</h5>
+
+            <form method="GET" class="row g-3 align-items-end">
+
+                <!-- CATEGORY -->
+                <div class="col-md-4">
+                    <label class="form-label">Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}">
+                            {{ cat.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="col-md-4">
+                    <label class="form-label">Location</label>
+                    <input type="text"
+                           name="location"
+                           class="form-control"
+                           placeholder="Enter area">
+                </div>
+
+                <!-- BUTTON -->
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">
+                        🔍 Search
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+    <!-- ================= END SEARCH ================= -->
+
+
+    <!-- ================= SERVICE LIST ================= -->
+    <div class="row">
+
+        {% for service in services %}
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="card h-100 shadow-sm border-0"
+                 style="border-radius:14px;">
+
+                <div class="card-body d-flex flex-column">
+
+                    <!-- TITLE -->
+                    <h5 class="fw-bold">
+                        {{ service.title }}
+                    </h5>
+
+                    <p class="text-muted mb-2">
+                        {{ service.category.name }}
+                    </p>
+
+                    <!-- PROVIDER -->
+                    <p class="mb-1">
+                        <strong>Provider:</strong>
+                        <a href="{% url 'provider_profile' service.provider.id %}"
+                           class="text-decoration-none">
+                            {{ service.provider.user.username }}
+                        </a>
+                    </p>
+
+                    <!-- RATING -->
+                    <p class="mb-2">
+                        {% if service.provider.total_completed_jobs > 0 %}
+                            ⭐ {{ service.provider.rating_average|floatformat:1 }}
+                            <small class="text-muted">
+                                ({{ service.provider.total_completed_jobs }} jobs)
+                            </small>
+                        {% else %}
+                            ⭐ <span class="text-muted">New Provider</span>
+                        {% endif %}
+                    </p>
+
+                    <hr>
+
+                    <!-- DETAILS -->
+                    <p class="mb-1">
+                        📍 {{ service.service_area }}
+                    </p>
+
+                    <p class="fw-semibold">
+                        ₹{{ service.base_price }}
+                        <span class="text-muted">
+                            ({{ service.price_type }})
+                        </span>
+                    </p>
+
+                    <!-- BOOK BUTTON -->
+                    <div class="mt-auto">
+                        <a href="{% url 'book_service' service.id %}"
+                           class="btn btn-success w-100">
+                            Book Service
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% empty %}
+            <div class="text-center">
+                <p class="text-muted">No services available.</p>
+            </div>
+        {% endfor %}
+
+    </div>
+    <!-- ================= END SERVICES ================= -->
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,216 @@
+[
+{
+  "model": "finder.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "name": "Alen",
+    "phone": "273452548",
+    "role": "customer",
+    "created_at": "2026-03-07T13:24:07.052Z"
+  }
+},
+{
+  "model": "finder.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": 5,
+    "name": "Clara Harry",
+    "phone": "564365187",
+    "role": "customer",
+    "created_at": "2026-03-08T15:35:04.701Z"
+  }
+},
+{
+  "model": "finder.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": 6,
+    "name": "",
+    "phone": "",
+    "role": "provider",
+    "created_at": "2026-03-08T16:16:56.189Z"
+  }
+},
+{
+  "model": "finder.address",
+  "pk": 2,
+  "fields": {
+    "user": 5,
+    "address_line": "243 maple street, Apartment 3B",
+    "city": "boston",
+    "state": "massachustts",
+    "pincode": "21432",
+    "latitude": null,
+    "longitude": null,
+    "is_default": true
+  }
+},
+{
+  "model": "finder.providerprofile",
+  "pk": 1,
+  "fields": {
+    "user": 6,
+    "id_proof": "id_proofs/download_2.jpg",
+    "profile_photo": "profile_photos/download_3.jpg",
+    "service_description": "i ma electrician with 2 years experience.",
+    "service_area": "new jersey",
+    "approval_status": "approved",
+    "is_verified": false,
+    "rating_average": 4.0,
+    "total_completed_jobs": 1
+  }
+},
+{
+  "model": "finder.servicecategory",
+  "pk": 1,
+  "fields": {
+    "name": "Electrician",
+    "description": "Electric repair",
+    "is_active": true
+  }
+},
+{
+  "model": "finder.service",
+  "pk": 1,
+  "fields": {
+    "provider": 1,
+    "category": 1,
+    "title": "House wiring",
+    "description": "Complete house wiring service including new electrical wiring, rewiring, switchboard installation, and safe power connections for residential buildings.",
+    "base_price": "500.00",
+    "price_type": "fixed",
+    "service_area": "boston",
+    "is_active": true,
+    "created_at": "2026-03-10T13:00:32.225Z"
+  }
+},
+{
+  "model": "finder.booking",
+  "pk": 5,
+  "fields": {
+    "customer": 5,
+    "provider": 1,
+    "service": 1,
+    "address": 2,
+    "booking_date": "2026-03-19",
+    "booking_time": "07:44:00",
+    "status": "pending",
+    "total_amount": "500.00",
+    "created_at": "2026-03-16T14:12:48.665Z"
+  }
+},
+{
+  "model": "finder.booking",
+  "pk": 6,
+  "fields": {
+    "customer": 5,
+    "provider": 1,
+    "service": 1,
+    "address": 2,
+    "booking_date": "2026-03-18",
+    "booking_time": "19:04:00",
+    "status": "rejected",
+    "total_amount": "500.00",
+    "created_at": "2026-03-17T11:34:37.004Z"
+  }
+},
+{
+  "model": "finder.booking",
+  "pk": 7,
+  "fields": {
+    "customer": 5,
+    "provider": 1,
+    "service": 1,
+    "address": 2,
+    "booking_date": "2026-03-21",
+    "booking_time": "19:06:00",
+    "status": "completed",
+    "total_amount": "500.00",
+    "created_at": "2026-03-17T12:36:31.148Z"
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 3,
+  "fields": {
+    "booking": 7,
+    "status": "accepted",
+    "updated_at": "2026-03-17T13:19:58.863Z",
+    "updated_by": 6
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 4,
+  "fields": {
+    "booking": 6,
+    "status": "rejected",
+    "updated_at": "2026-03-17T13:20:12.912Z",
+    "updated_by": 6
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 5,
+  "fields": {
+    "booking": 7,
+    "status": "in_progress",
+    "updated_at": "2026-03-17T13:20:17.457Z",
+    "updated_by": 6
+  }
+},
+{
+  "model": "finder.bookingstatushistory",
+  "pk": 6,
+  "fields": {
+    "booking": 7,
+    "status": "completed",
+    "updated_at": "2026-03-17T13:20:20.941Z",
+    "updated_by": 6
+  }
+},
+{
+  "model": "finder.review",
+  "pk": 2,
+  "fields": {
+    "booking": 7,
+    "customer": 5,
+    "provider": 1,
+    "rating": 4,
+    "review_text": "",
+    "created_at": "2026-03-21T09:52:12.674Z"
+  }
+},
+{
+  "model": "finder.pricingpolicy",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "commission_percentage": "10.00",
+    "platform_fee": "50.00"
+  }
+},
+{
+  "model": "finder.notification",
+  "pk": 3,
+  "fields": {
+    "user": 6,
+    "message": "Clara@123 booked House wiring",
+    "booking": 6,
+    "is_read": true,
+    "created_at": "2026-03-17T11:34:37.015Z"
+  }
+},
+{
+  "model": "finder.notification",
+  "pk": 4,
+  "fields": {
+    "user": 6,
+    "message": "Clara@123 booked House wiring",
+    "booking": 7,
+    "is_read": true,
+    "created_at": "2026-03-17T12:36:31.201Z"
+  }
+}
+]

@@ -1,0 +1,31 @@
+<h2>Booking Details</h2>
+
+<p><b>Service:</b> {{ booking.service.title }}</p>
+<p><b>Customer:</b> {{ booking.customer.username }}</p>
+<p><b>Provider:</b> {{ booking.provider.user.username }}</p>
+
+<p><b>Date:</b> {{ booking.booking_date }}</p>
+<p><b>Time:</b> {{ booking.booking_time }}</p>
+
+<p><b>Status:</b> {{ booking.status }}</p>
+<p><b>Amount:</b> ₹{{ booking.total_amount }}</p>
+
+<hr>
+
+<h3>Actions</h3>
+
+{% if booking.status == "pending" %}
+    <a href="{% url 'update_booking_status' booking.id 'accepted' %}">
+        <button>✅ Accept</button>
+    </a>
+
+    <a href="{% url 'update_booking_status' booking.id 'rejected' %}">
+        <button>❌ Reject</button>
+    </a>
+{% endif %}
+
+{% if booking.status == "accepted" %}
+    <a href="{% url 'update_booking_status' booking.id 'completed' %}">
+        <button>✔ Mark Completed</button>
+    </a>
+{% endif %}

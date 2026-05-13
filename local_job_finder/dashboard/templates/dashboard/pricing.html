@@ -1,0 +1,47 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Pricing Policy</h3>
+
+<a href="{% url 'dashboard:add_pricing' %}" class="btn btn-primary mb-3">
+    + Add Pricing
+</a>
+
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Commission %</th>
+            <th>Platform Fee</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in policies %}
+        <tr>
+            <td>{{ p.category.name }}</td>
+            <td>{{ p.commission_percentage }}%</td>
+            <td>₹ {{ p.platform_fee }}</td>
+
+            <td>
+                <a href="{% url 'dashboard:edit_pricing' p.id %}"
+                   class="btn btn-warning btn-sm">Edit</a>
+
+                <a href="{% url 'dashboard:delete_pricing' p.id %}"
+                   onclick="return confirm('Delete this pricing?')"
+                   class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center text-muted">
+                No pricing policies added
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

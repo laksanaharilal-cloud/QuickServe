@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+<div class="row" style="min-height:85vh;">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-3 col-lg-2 bg-light border-end p-4">
+
+        <h5 class="fw-bold mb-4">
+            Hello, {{ request.user.username }}
+        </h5>
+
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'customer_dashboard' %}" class="nav-link text-dark">🏠 Dashboard</a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'edit_profile' %}" class="nav-link text-dark">👤 Edit Profile</a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'address_list' %}" class="nav-link text-dark">📍 My Addresses</a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'service_list' %}" class="nav-link text-dark">🔧 Services</a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-9 col-lg-10 p-5">
+
+        <h3 class="fw-bold mb-4">My Bookings</h3>
+
+        {% if bookings %}
+
+            {% for booking in bookings %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+                            <h5 class="fw-semibold">
+                                {{ booking.service.title }}
+                            </h5>
+
+                            <p class="text-muted mb-1">
+                                Provider: {{ booking.provider.user.username }}
+                            </p>
+
+                            <p class="mb-1">
+                                Date: {{ booking.booking_date }}
+                                | Time: {{ booking.booking_time }}
+                            </p>
+
+                            <p class="mb-0">
+                                Amount: ₹{{ booking.total_amount }}
+                            </p>
+                        </div>
+
+                        <div class="text-end">
+
+                            <!-- STATUS BADGE -->
+                            <span class="badge
+                                {% if booking.status == 'pending' %}bg-warning
+                                {% elif booking.status == 'accepted' %}bg-primary
+                                {% elif booking.status == 'completed' %}bg-success
+                                {% else %}bg-danger
+                                {% endif %}
+                            ">
+                                {{ booking.status|title }}
+                            </span>
+
+                            <div class="mt-3">
+
+                                <a href="{% url 'booking_history' booking.id %}"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    View Details
+                                </a>
+
+                                {% if booking.status == "completed" %}
+                                <a href="{% url 'submit_review' booking.id %}"
+                                   class="btn btn-outline-success btn-sm">
+                                    Review
+                                </a>
+                                {% endif %}
+
+                                <a href="{% url 'submit_complaint' booking.id %}"
+                                   class="btn btn-outline-danger btn-sm">
+                                    Complaint
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <p class="text-muted">No bookings yet.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

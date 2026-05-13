@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- PAGE TITLE -->
+    <h3 class="fw-bold mb-4 text-center">
+        Booking Requests
+    </h3>
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+        <div class="card shadow-sm mb-4" style="border-radius:12px;">
+            <div class="card-body">
+
+                <div class="row align-items-center">
+
+                    <!-- LEFT : BOOKING DETAILS -->
+                    <div class="col-md-8">
+
+                        <h5 class="fw-semibold mb-2">
+                            {{ booking.service.title }}
+                        </h5>
+
+                        <p class="mb-1">
+                            <b>Customer:</b>
+                            {{ booking.customer.username }}
+                        </p>
+
+                        <p class="mb-1">
+                            <b>Date:</b> {{ booking.booking_date }}
+                            |
+                            <b>Time:</b> {{ booking.booking_time }}
+                        </p>
+
+                        <p class="mb-1">
+                            <b>Address:</b> {{ booking.address }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- RIGHT : STATUS + ACTIONS -->
+                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                        <!-- STATUS BADGE -->
+                        <span class="badge
+                            {% if booking.status == 'pending' %}bg-warning
+                            {% elif booking.status == 'accepted' %}bg-primary
+                            {% elif booking.status == 'in_progress' %}bg-info
+                            {% elif booking.status == 'completed' %}bg-success
+                            {% else %}bg-danger
+                            {% endif %}
+                            mb-3">
+                            {{ booking.status|title }}
+                        </span>
+
+                        <div>
+
+                        {% if booking.status == "pending" %}
+
+                            <a href="{% url 'update_booking_status' booking.id 'accepted' %}"
+                               class="btn btn-success btn-sm me-2">
+                                ✔ Accept
+                            </a>
+
+                            <a href="{% url 'update_booking_status' booking.id 'rejected' %}"
+                               class="btn btn-danger btn-sm">
+                                ✖ Reject
+                            </a>
+
+                        {% elif booking.status == "accepted" %}
+
+                            <a href="{% url 'update_booking_status' booking.id 'in_progress' %}"
+                               class="btn btn-primary btn-sm">
+                                ▶ Start Job
+                            </a>
+
+                        {% elif booking.status == "in_progress" %}
+
+                            <a href="{% url 'update_booking_status' booking.id 'completed' %}"
+                               class="btn btn-success btn-sm">
+                                ✔ Mark Completed
+                            </a>
+
+                        {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="text-center text-muted">
+            <p>No bookings yet.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

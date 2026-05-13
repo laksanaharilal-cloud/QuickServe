@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- PAGE TITLE -->
+    <h3 class="fw-bold mb-4 text-center">
+        Booking Status Timeline
+    </h3>
+
+    <!-- BOOKING DETAILS CARD -->
+    <div class="card shadow-sm mb-4" style="border-radius:12px;">
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-3">
+                Booking #{{ booking.id }}
+            </h5>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <p><b>Service:</b> {{ booking.service.title }}</p>
+                    <p><b>Customer:</b> {{ booking.customer.username }}</p>
+                    <p><b>Provider:</b> {{ booking.provider.user.username }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <p><b>Date:</b> {{ booking.booking_date }}</p>
+                    <p><b>Time:</b> {{ booking.booking_time }}</p>
+                    <p>
+                        <b>Status:</b>
+                        <span class="badge bg-primary">
+                            {{ booking.status }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    {% if request.user == booking.customer %}
+    <div class="mb-4 text-center">
+
+        {% if booking.status != "completed" and booking.status != "cancelled" %}
+            <a href="{% url 'cancel_booking' booking.id %}"
+               class="btn btn-danger me-2">
+                Cancel Booking
+            </a>
+        {% endif %}
+
+        {% if booking.status == "completed" %}
+            <a href="{% url 'submit_review' booking.id %}"
+               class="btn btn-success me-2">
+                Submit Review
+            </a>
+        {% endif %}
+
+        {% if booking.status == "accepted" or booking.status == "completed" %}
+            <a href="{% url 'submit_complaint' booking.id %}"
+               class="btn btn-warning">
+                Raise Complaint
+            </a>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    <!-- STATUS TIMELINE -->
+    <div class="card shadow-sm" style="border-radius:12px;">
+        <div class="card-body">
+            <p>Total history count: {{history|length }}</p>
+            <h5 class="fw-semibold mb-4">Status Timeline</h5>
+
+            <ul class="list-group list-group-flush">
+
+                {% for h in history %}
+                <li class="list-group-item">
+
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <b>{{ h.status|title }}</b>
+                            {% if h.updated_by %}
+                                <span class="text-muted">
+                                    (by {{ h.updated_by.username }})
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <small class="text-muted">
+                            {{ h.updated_at|date:"d M Y • H:i" }}
+                        </small>
+                    </div>
+
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">
+                    No status updates yet.
+                </li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="text-center mt-4">
+
+        {% if request.user == booking.provider.user %}
+            <a href="{% url 'provider_bookings' %}"
+               class="btn btn-outline-dark">
+               ← Back to Bookings
+            </a>
+        {% else %}
+            <a href="{% url 'customer_dashboard' %}"
+               class="btn btn-outline-dark">
+               ← Back to Dashboard
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
