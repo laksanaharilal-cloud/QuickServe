@@ -15,7 +15,11 @@ from django.db.models.functions import TruncMonth
 import json 
 
 def home(request):
-    return render(request,'home.html')
+    categories = ServiceCategory.objects.filter(is_active=True)
+
+    return render(request, "home.html", {
+        "categories": categories
+    })
 
 def customer_register(request):
     if request.method=="POST":
@@ -293,7 +297,7 @@ def service_list(request):
     location = request.GET.get("location", "").strip()
 
     if category_id:
-        services = services.filter(category__name__icontains=category_id)
+        services = services.filter(category_id=category_id)
 
     if location:
         services = services.filter(service_area__icontains=location)
