@@ -2,88 +2,171 @@
 
 {% block content %}
 
-<div class="container-fluid">
-    <div class="row" style="min-height:85vh;">
+<div class="container-fluid px-0">
+    <div class="row g-0" style="min-height:85vh;">
 
         <!-- ================= LEFT SIDEBAR ================= -->
-        <div class="col-md-3 col-lg-2 bg-light border-end p-4 sidebar">
+<div class="col-lg-3 col-xl-2 bg-white border-end shadow-sm sidebar p-0">
 
-            <h5 class="fw-bold mb-4">
-                Hello, {{ request.user.username }}
-            </h5>
+    <div class="text-center py-4 px-3">
 
-            <ul class="nav flex-column">
-
-                <li class="nav-item mb-2">
-                    <a href="{% url 'customer_dashboard' %}"
-                       class="nav-link text-dark fw-semibold">
-                        🏠 Dashboard
-                    </a>
-                </li>
-
-                <li class="nav-item mb-2">
-                    <a href="{% url 'edit_profile' %}"
-                       class="nav-link text-dark">
-                        👤 Edit Profile
-                    </a>
-                </li>
-
-                <li class="nav-item mb-2">
-                    <a href="{% url 'address_list' %}"
-                       class="nav-link text-dark">
-                        📍 My Addresses
-                    </a>
-                </li>
-
-                <li class="nav-item mb-2">
-                    <a href="{% url 'service_list' %}"
-                       class="nav-link text-dark">
-                        🔧 Services
-                    </a>
-                </li>
-                <li class="nav-item mb-2">
-                    <a href="{% url 'customer_booking' %}"
-                       class="nav-link text-dark">
-                            📅My Bookings
-                    </a>
-                </li>
-
-            </ul>
+        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:70px;height:70px;font-size:28px;font-weight:bold;">
+            {{ request.user.username|first|upper }}
         </div>
-        <!-- ================= END SIDEBAR ================= -->
 
+        <h5 class="fw-bold mb-1">
+            {{ profile.name }}
+        </h5>
+
+        <small class="text-muted">
+            Customer
+        </small>
+
+    </div>
+
+    <hr class="m-0">
+
+    <ul class="nav flex-column p-3">
+
+        <li class="nav-item mb-2">
+
+            <a href="{% url 'customer_dashboard' %}"
+               class="nav-link sidebar-link active">
+
+                <i class="bi bi-house-door-fill"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+        </li>
+
+        <li class="nav-item mb-2">
+
+            <a href="{% url 'edit_profile' %}"
+               class="nav-link sidebar-link">
+
+                <i class="bi bi-person-fill"></i>
+
+                <span>Edit Profile</span>
+
+            </a>
+
+        </li>
+
+        <li class="nav-item mb-2">
+
+            <a href="{% url 'address_list' %}"
+               class="nav-link sidebar-link">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+                <span>My Addresses</span>
+
+            </a>
+
+        </li>
+
+        <li class="nav-item mb-2">
+
+            <a href="{% url 'service_list' %}"
+               class="nav-link sidebar-link">
+
+                <i class="bi bi-tools"></i>
+
+                <span>Services</span>
+
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a href="{% url 'customer_booking' %}"
+               class="nav-link sidebar-link">
+
+                <i class="bi bi-calendar-check-fill"></i>
+
+                <span>My Bookings</span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+<!-- ================= END SIDEBAR ================= -->
 
         <!-- ================= MAIN CONTENT ================= -->
-        <div class="col-md-9 col-lg-10 p-5">
+        <div class="col-lg-9 col-xl-10 p-5">
 
-            <h3 class="fw-bold mb-4">
-                Customer Dashboard
-            </h3>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+                    Customer Dashboard
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Welcome back, {{ profile.name }}
+                </p>
+
+            </div>
+
+        </div>
 
             <!-- ===== PROFILE SUMMARY ===== -->
-            <div class="card shadow-sm p-4 mb-4" style="border-radius:12px;">
+            <div class="card border-0 shadow-sm mb-4">
 
-                <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="fw-semibold mb-0">My Profile</h5>
+                <div class="card-header bg-body-tertiary border-bottom py-3">
+                    <div class="d-flex justify-content-between align-items-center">
 
-                    <a href="{% url 'edit_profile' %}"
-                       class="btn btn-outline-primary btn-sm">
-                        Edit
-                    </a>
+                         <h5 class="fw-bold mb-0 text-body-emphasis">
+
+                            <i class="bi bi-person-circle me-2"></i>
+
+                            My Profile
+
+                        </h5>
+
+                        <a href="{% url 'edit_profile' %}"
+                        class="btn btn-outline-primary">
+
+                            <i class="bi bi-pencil-square me-1"></i>
+
+                            Edit Profile
+
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <hr>
+                <div class="card-body">
 
-                <div class="row">
-                    <div class="col-md-6">
-                        <p><strong>Name:</strong> {{ profile.name }}</p>
-                        <p><strong>Username:</strong> {{ request.user.username }}</p>
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <p><strong>Name:</strong> {{ profile.name }}</p>
+
+                            <p><strong>Username:</strong> {{ request.user.username }}</p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <p><strong>Email:</strong> {{ request.user.email }}</p>
+
+                            <p><strong>Phone:</strong> {{ profile.phone }}</p>
+
+                        </div>
+
                     </div>
 
-                    <div class="col-md-6">
-                        <p><strong>Email:</strong> {{ request.user.email }}</p>
-                        <p><strong>Phone:</strong> {{ profile.phone }}</p>
-                    </div>
                 </div>
 
             </div>
@@ -91,27 +174,41 @@
 
 
             <!-- ===== BOOKING HISTORY ===== -->
-            <div class="card shadow-sm p-4" style="border-radius:12px;">
+            <div class="card border-0 shadow-sm">
 
-                <h5 class="fw-semibold mb-3">
-                    My Bookings
-                </h5>
+                <div class="card-body p-4">
 
-                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-3">
 
-                    <p class="text-muted mb-0">
-                        View all your service bookings and their status.
-                    </p>
+                        <i class="bi bi-calendar-check me-2"></i>
 
-                    <a href="{% url 'customer_booking' %}"
-                    class="btn btn-primary">
-                        📅 Go to My Bookings
-                    </a>
+                        My Bookings
+
+                    </h5>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <p class="text-muted mb-0">
+
+                            View all your service bookings and track their status.
+
+                        </p>
+
+                        <a href="{% url 'customer_booking' %}"
+                        class="btn btn-primary">
+
+                            <i class="bi bi-arrow-right-circle me-1"></i>
+
+                            View Bookings
+
+                        </a>
+
+                    </div>
 
                 </div>
 
             </div>
-            <!-- ===== END BOOKING HISTORY ===== -->
+                        <!-- ===== END BOOKING HISTORY ===== -->
 
         </div>
         <!-- ================= END MAIN ================= -->

@@ -12,13 +12,15 @@
     {% if bookings %}
 
         {% for booking in bookings %}
+
         <div class="card shadow-sm mb-4" style="border-radius:12px;">
+
             <div class="card-body">
 
                 <div class="row align-items-center">
 
                     <!-- LEFT : BOOKING DETAILS -->
-                    <div class="col-md-8">
+                    <div class="col-lg-8 col-md-7">
 
                         <h5 class="fw-semibold mb-2">
                             {{ booking.service.title }}
@@ -35,15 +37,15 @@
                             <b>Time:</b> {{ booking.booking_time }}
                         </p>
 
-                        <p class="mb-1">
-                            <b>Address:</b> {{ booking.address }}
+                        <p class="mb-1 text-break">
+                            <b>Address:</b>
+                            {{ booking.address }}
                         </p>
 
                     </div>
 
-
                     <!-- RIGHT : STATUS + ACTIONS -->
-                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <div class="col-lg-4 col-md-5 text-md-end mt-3 mt-md-0">
 
                         <!-- STATUS BADGE -->
                         <span class="badge
@@ -59,33 +61,40 @@
 
                         <div>
 
-                        {% if booking.status == "pending" %}
+                            {% if booking.status == "pending" %}
 
-                            <a href="{% url 'update_booking_status' booking.id 'accepted' %}"
-                               class="btn btn-success btn-sm me-2">
-                                ✔ Accept
-                            </a>
+                                <a href="{% url 'update_booking_status' booking.id 'accepted' %}"
+                                   class="btn btn-success btn-sm me-2">
+                                    ✔ Accept
+                                </a>
 
-                            <a href="{% url 'update_booking_status' booking.id 'rejected' %}"
-                               class="btn btn-danger btn-sm">
-                                ✖ Reject
-                            </a>
+                                <a href="{% url 'update_booking_status' booking.id 'rejected' %}"
+                                   class="btn btn-danger btn-sm">
+                                    ✖ Reject
+                                </a>
 
-                        {% elif booking.status == "accepted" %}
+                            {% elif booking.status == "accepted" %}
 
-                            <a href="{% url 'update_booking_status' booking.id 'in_progress' %}"
-                               class="btn btn-primary btn-sm">
-                                ▶ Start Job
-                            </a>
+                                <a href="{% url 'update_booking_status' booking.id 'in_progress' %}"
+                                   class="btn btn-primary btn-sm">
+                                    ▶ Start Job
+                                </a>
 
-                        {% elif booking.status == "in_progress" %}
+                            {% elif booking.status == "in_progress" %}
 
-                            <a href="{% url 'update_booking_status' booking.id 'completed' %}"
-                               class="btn btn-success btn-sm">
-                                ✔ Mark Completed
-                            </a>
+                                <a href="{% url 'update_booking_status' booking.id 'completed' %}"
+                                   class="btn btn-success btn-sm">
+                                    ✔ Mark Completed
+                                </a>
 
-                        {% endif %}
+                            {% endif %}
+
+                            <div class="mt-2">
+                                <a href="{% url 'booking_detail' booking.id %}"
+                                   class="btn btn-outline-secondary btn-sm w-100">
+                                    View Details
+                                </a>
+                            </div>
 
                         </div>
 
@@ -94,14 +103,27 @@
                 </div>
 
             </div>
+
         </div>
+
         {% endfor %}
 
     {% else %}
+
         <div class="text-center text-muted">
             <p>No bookings yet.</p>
         </div>
+
     {% endif %}
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="{% url 'provider_dashboard' %}"
+       class="btn back-btn px-4">
+        ← Back to Dashboard
+    </a>
 
 </div>
 

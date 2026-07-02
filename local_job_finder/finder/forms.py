@@ -31,7 +31,6 @@ class CustomerRegistration(UserCreationForm):
 # ✔ hashes passwords securely
 # ✔ creates a user object
 
-
 class ProviderRegisterationForm(UserCreationForm):
 
     email = forms.EmailField(
@@ -40,27 +39,35 @@ class ProviderRegisterationForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ['username','email','password1','password2']
+        fields = [
+            'username',
+            'email',
+            'password1',
+            'password2'
+        ]
 
         widgets = {
-            'username': forms.TextInput(attrs={'class': 'form-control'}),
+            'username': forms.TextInput(
+                attrs={'class': 'form-control'}
+            ),
         }
 
-    def __init__(self,*args,**kwargs):
-        super().__init__(*args,**kwargs)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
-        self.fields['password1'].widget.attrs.update(
-            {'class':'form-control'}
-        )
-        self.fields['password2'].widget.attrs.update(
-            {'class':'form-control'}
-        )
+        self.fields['password1'].widget.attrs.update({
+            'class': 'form-control'
+        })
+
+        self.fields['password2'].widget.attrs.update({
+            'class': 'form-control'
+        })
+  
 
 class ServiceForm(forms.ModelForm):
     class Meta:
         model=Service
         fields=[
-            'category',
             'title','description','base_price',
             'price_type','service_area'
         ]
@@ -135,6 +142,7 @@ class ProviderProfileForm(forms.ModelForm):
     class Meta:
         model = ProviderProfile
         fields = [
+            'profession',
             'id_proof',
             'profile_photo',
             'service_description',
@@ -142,6 +150,7 @@ class ProviderProfileForm(forms.ModelForm):
         ]
 
         widgets = {
+            'profession':forms.Select(attrs={'class':'form-control'}),
             'service_description': forms.Textarea(
                 attrs={'class':'form-control','rows':3}
             ),

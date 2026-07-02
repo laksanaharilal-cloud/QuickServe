@@ -4,48 +4,180 @@
 
 <h3 class="mb-4">Users</h3>
 
-<table class="table table-bordered bg-white">
+<form method="GET" class="row g-3 mb-4">
 
-    <thead>
+    <!-- Search -->
+    <div class="col-md-4">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search username or name..."
+            value="{{ search }}">
+
+    </div>
+
+    <!-- Role -->
+    <div class="col-md-3">
+
+        <select name="role" class="form-select">
+
+            <option value="all">All Roles</option>
+
+            <option value="customer"
+                {% if role == "customer" %}selected{% endif %}>
+                Customer
+            </option>
+
+            <option value="provider"
+                {% if role == "provider" %}selected{% endif %}>
+                Provider
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Status -->
+    <div class="col-md-3">
+
+        <select name="status" class="form-select">
+
+            <option value="">All Status</option>
+
+            <option value="active"
+                {% if status == "active" %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="blocked"
+                {% if status == "blocked" %}selected{% endif %}>
+                Blocked
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Button -->
+    <div class="col-md-2">
+
+        <button class="btn btn-primary w-100">
+            Search
+        </button>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered bg-white align-middle">
+
+    <thead class="table-light">
         <tr>
             <th>Username</th>
+            <th>Name</th>
             <th>Role</th>
             <th>Status</th>
+            <th>View</th>
             <th>Action</th>
         </tr>
     </thead>
 
     <tbody>
+
         {% for u in users %}
+
         <tr>
 
+            <!-- Username -->
             <td>{{ u.user.username }}</td>
-            <td>{{ u.role }}</td>
 
+            <!-- Name -->
+            <td>{{ u.name }}</td>
+
+            <!-- Role -->
             <td>
-                {% if u.is_blocked %}
-                    <span class="badge bg-danger">Blocked</span>
+
+                {% if u.role == "provider" %}
+                    <span class="badge bg-primary">
+                        Provider
+                    </span>
+
+                {% elif u.role == "customer" %}
+                    <span class="badge bg-info text-dark">
+                        Customer
+                    </span>
+
                 {% else %}
-                    <span class="badge bg-success">Active</span>
+                    <span class="badge bg-dark">
+                        Admin
+                    </span>
+
                 {% endif %}
+
             </td>
 
+            <!-- Status -->
             <td>
+
+                {% if u.is_blocked %}
+                    <span class="badge bg-danger">
+                        Blocked
+                    </span>
+
+                {% else %}
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- View -->
+            <td>
+
+                <a href="{% url 'dashboard:user_detail' u.id %}"
+                   class="btn btn-primary btn-sm">
+                    View
+                </a>
+
+            </td>
+
+            <!-- Block / Unblock -->
+            <td>
+
                 {% if not u.is_blocked %}
+
                     <a href="{% url 'dashboard:block_user' u.id %}"
                        class="btn btn-danger btn-sm">
-                       Block
+                        Block
                     </a>
+
                 {% else %}
+
                     <a href="{% url 'dashboard:unblock_user' u.id %}"
                        class="btn btn-success btn-sm">
-                       Unblock
+                        Unblock
                     </a>
+
                 {% endif %}
+
             </td>
 
         </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+                No users found.
+            </td>
+        </tr>
+
         {% endfor %}
+
     </tbody>
 
 </table>

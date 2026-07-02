@@ -1,31 +1,126 @@
-<h2>Booking Details</h2>
+{% extends "base.html" %}
 
-<p><b>Service:</b> {{ booking.service.title }}</p>
-<p><b>Customer:</b> {{ booking.customer.username }}</p>
-<p><b>Provider:</b> {{ booking.provider.user.username }}</p>
+{% block content %}
 
-<p><b>Date:</b> {{ booking.booking_date }}</p>
-<p><b>Time:</b> {{ booking.booking_time }}</p>
+<div class="container py-5">
 
-<p><b>Status:</b> {{ booking.status }}</p>
-<p><b>Amount:</b> ₹{{ booking.total_amount }}</p>
+    <div class="row justify-content-center">
 
-<hr>
+        <div class="col-lg-8">
 
-<h3>Actions</h3>
+            <div class="card shadow-sm" style="border-radius:12px;">
 
-{% if booking.status == "pending" %}
-    <a href="{% url 'update_booking_status' booking.id 'accepted' %}">
-        <button>✅ Accept</button>
-    </a>
+                <div class="card-body p-4">
 
-    <a href="{% url 'update_booking_status' booking.id 'rejected' %}">
-        <button>❌ Reject</button>
-    </a>
-{% endif %}
+                    <h3 class="fw-bold mb-4 text-center">
+                        Booking Details
+                    </h3>
 
-{% if booking.status == "accepted" %}
-    <a href="{% url 'update_booking_status' booking.id 'completed' %}">
-        <button>✔ Mark Completed</button>
-    </a>
-{% endif %}
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Service
+                        </div>
+                        <div class="col-md-8">
+                            {{ booking.service.title }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Customer
+                        </div>
+                        <div class="col-md-8">
+                            {{ booking.customer.username }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Provider
+                        </div>
+                        <div class="col-md-8">
+                            {{ booking.provider.user.username }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Date
+                        </div>
+                        <div class="col-md-8">
+                            {{ booking.booking_date }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Time
+                        </div>
+                        <div class="col-md-8">
+                            {{ booking.booking_time }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Address
+                        </div>
+                        <div class="col-md-8">
+                            {{ booking.address }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold">
+                            Amount
+                        </div>
+                        <div class="col-md-8">
+                            ₹{{ booking.total_amount }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-4 fw-bold">
+                            Status
+                        </div>
+
+                        <div class="col-md-8">
+
+                            <span class="badge
+                                {% if booking.status == 'pending' %}bg-warning
+                                {% elif booking.status == 'accepted' %}bg-primary
+                                {% elif booking.status == 'in_progress' %}bg-info
+                                {% elif booking.status == 'completed' %}bg-success
+                                {% else %}bg-danger
+                                {% endif %}">
+                                {{ booking.status|title }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="text-center">
+
+                        <a href="{% url 'provider_bookings' %}"
+                           class="btn back-btn px-4">
+                            ← Back to Booking Requests
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

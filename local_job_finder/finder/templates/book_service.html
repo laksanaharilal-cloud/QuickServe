@@ -22,6 +22,15 @@
                     </div>
 
                     <hr>
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+
 
                     <!-- SERVICE DETAILS -->
                     <div class="mb-4">
@@ -47,7 +56,6 @@
                     
                     <div class="alert alert-info">
                         <strong>Available Days:</strong><br>
-
                         {% for slot in service.provider.availability.all %}
                             {{ slot.get_day_of_week_display }}
                             ({{ slot.start_time }} - {{ slot.end_time }})<br>

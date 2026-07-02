@@ -54,11 +54,28 @@
 const stars = document.querySelectorAll(".star");
 const ratingInput = document.getElementById("id_rating");
 
+let currentRating = 0;
+
 stars.forEach(star => {
 
     star.addEventListener("click", function () {
 
-        let value = this.getAttribute("data-value");
+        let value = parseInt(this.dataset.value);
+
+        // ⭐ Click same star again → remove rating
+        if (currentRating === value) {
+            currentRating = 0;
+            ratingInput.value = "";
+
+            stars.forEach(s => {
+                s.textContent = "☆";
+            });
+
+            return;
+        }
+
+        // ⭐ New rating
+        currentRating = value;
         ratingInput.value = value;
 
         stars.forEach(s => {
@@ -68,6 +85,7 @@ stars.forEach(star => {
         for (let i = 0; i < value; i++) {
             stars[i].textContent = "★";
         }
+
     });
 
 });

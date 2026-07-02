@@ -2,39 +2,75 @@
 
 {% block content %}
 
-<div class="container-fluid">
-<div class="row" style="min-height:85vh;">
+<div class="container-fluid px-0">
+<div class="row g-0" style="min-height:85vh;">
 
-    <!-- SIDEBAR -->
-    <div class="col-md-3 col-lg-2 bg-light border-end p-4">
+    <!-- ================= LEFT SIDEBAR ================= -->
+<div class="col-lg-3 col-xl-2 bg-white border-end shadow-sm sidebar p-0">
 
-        <h5 class="fw-bold mb-4">
-            Hello, {{ request.user.username }}
+    <div class="text-center py-4 px-3">
+
+        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:70px;height:70px;font-size:28px;font-weight:bold;">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <h5 class="fw-bold mb-1">
+            {{ profile.name }}
         </h5>
 
-        <ul class="nav flex-column">
+        <small class="text-muted">
+            Customer
+        </small>
 
-            <li class="nav-item mb-2">
-                <a href="{% url 'customer_dashboard' %}" class="nav-link text-dark">🏠 Dashboard</a>
-            </li>
-
-            <li class="nav-item mb-2">
-                <a href="{% url 'edit_profile' %}" class="nav-link text-dark">👤 Edit Profile</a>
-            </li>
-
-            <li class="nav-item mb-2">
-                <a href="{% url 'address_list' %}" class="nav-link text-dark">📍 My Addresses</a>
-            </li>
-
-            <li class="nav-item mb-2">
-                <a href="{% url 'service_list' %}" class="nav-link text-dark">🔧 Services</a>
-            </li>
-
-        </ul>
     </div>
 
+    <hr class="m-0">
+
+    <ul class="nav flex-column p-3">
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'customer_dashboard' %}" class="nav-link sidebar-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'edit_profile' %}" class="nav-link sidebar-link">
+                <i class="bi bi-person-fill"></i>
+                <span>Edit Profile</span>
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'address_list' %}" class="nav-link sidebar-link">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>My Addresses</span>
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'service_list' %}" class="nav-link sidebar-link">
+                <i class="bi bi-tools"></i>
+                <span>Services</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'customer_booking' %}" class="nav-link sidebar-link active">
+                <i class="bi bi-calendar-check-fill"></i>
+                <span>My Bookings</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+<!-- ================= END SIDEBAR ================= -->
+
     <!-- MAIN CONTENT -->
-    <div class="col-md-9 col-lg-10 p-5">
+    <div class="col-lg-9 col-xl-10 p-5">
 
         <h3 class="fw-bold mb-4">My Bookings</h3>
 
@@ -86,10 +122,18 @@
                                 </a>
 
                                 {% if booking.status == "completed" %}
-                                <a href="{% url 'submit_review' booking.id %}"
-                                   class="btn btn-outline-success btn-sm">
-                                    Review
-                                </a>
+
+                                    {% if booking.review %}
+                                        <button class="btn btn-secondary" disabled>
+                                            ✓ Reviewed
+                                        </button>
+                                    {% else %}
+                                        <a href="{% url 'submit_review' booking.id %}"
+                                        class="btn btn-success">
+                                            Write Review
+                                        </a>
+                                    {% endif %}
+
                                 {% endif %}
 
                                 <a href="{% url 'submit_complaint' booking.id %}"

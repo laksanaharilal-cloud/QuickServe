@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect,get_object_or_404
+from django.db.models import Q
 from django.contrib.auth.models import User
 from finder.models import (
     UserProfile,
@@ -9,7 +10,7 @@ from finder.models import (
 )
 from .decorators import admin_required
 from django.contrib import messages
-
+from django.db.models import Count,Avg
 
 @admin_required
 def dashboard_home(request):
@@ -30,7 +31,26 @@ def dashboard_home(request):
 
     total_bookings = Booking.objects.count()
 
+    completed_bookings = Booking.objects.filter(
+        status="completed"
+    ).count()
+
+    open_complaints = Complaint.objects.filter(
+    status="open"
+    ).count()
+
     total_categories = ServiceCategory.objects.count()
+
+    average_rating = ProviderProfile.objects.aggregate(
+        Avg("rating_average")
+    )["rating_average__avg"] or 0
+
+    average_rating = round(average_rating, 1)
+
+    recent_bookings = Booking.objects.select_related(
+        "customer",
+        "provider"
+    ).order_by("-created_at")[:5]
 
     context = {
         "total_users": total_users,
@@ -38,16 +58,14 @@ def dashboard_home(request):
         "total_providers": total_providers,
         "pending_providers": pending_providers,
         "total_bookings": total_bookings,
+        "completed_bookings": completed_bookings,
         "total_categories": total_categories,
+        "average_rating": average_rating,
+        "open_complaints":open_complaints,
+        "recent_bookings": recent_bookings,
     }
 
     return render(request, "dashboard/home.html", context)
-
-
-from finder.models import ProviderProfile
-from django.shortcuts import render, redirect, get_object_or_404
-from .decorators import admin_required
-
 
 @admin_required
 def provider_list(request):
@@ -57,6 +75,23 @@ def provider_list(request):
     return render(request,
                   "dashboard/providers.html",
                   {"providers": providers})
+
+
+@admin_required
+def provider_detail(request, id):
+
+    provider = get_object_or_404(
+        ProviderProfile.objects.select_related("user", "profession"),
+        id=id
+    )
+
+    return render(
+        request,
+        "dashboard/provider_detail.html",
+        {
+            "provider": provider
+        }
+    )
 
 
 @admin_required
@@ -80,11 +115,61 @@ def reject_provider(request, id):
 
 @admin_required
 def user_list(request):
-    users = UserProfile.objects.select_related('user').all()
+
+    users = UserProfile.objects.select_related("user").all()
+
+    # Search
+    search = request.GET.get("search", "").strip()
+    if search:
+        users = users.filter(
+            Q(user__username__icontains=search) |
+            Q(name__icontains=search)
+        )
+
+    # Role Filter
+    role = request.GET.get("role")
+    if role and role != "all":
+        users = users.filter(role=role)
+
+    # Status Filter
+    status = request.GET.get("status")
+    if status == "active":
+        users = users.filter(is_blocked=False)
+
+    elif status == "blocked":
+        users = users.filter(is_blocked=True)
 
     return render(request, "dashboard/users.html", {
-        "users": users
-    }) 
+        "users": users,
+        "search": search,
+        "role": role,
+        "status": status,
+    })
+
+@admin_required
+def user_detail(request, id):
+
+    user_profile = get_object_or_404(UserProfile, id=id)
+
+    # If provider, redirect to provider details
+    if user_profile.role == "provider":
+
+        provider = get_object_or_404(
+            ProviderProfile,
+            user=user_profile.user
+        )
+
+        return redirect("dashboard:provider_detail", provider.id)
+
+    # Otherwise show customer details
+    return render(
+        request,
+        "dashboard/customer_detail.html",
+        {
+            "user_profile": user_profile
+        }
+    )
+
 
 @admin_required
 def block_user(request, id):
@@ -101,10 +186,12 @@ def unblock_user(request, id):
     user.save()
     return redirect("dashboard:user_list")
 
-
 @admin_required
 def category_list(request):
-    categories = ServiceCategory.objects.all()
+
+    categories = ServiceCategory.objects.annotate(
+        provider_count=Count("providers")
+    )
 
     return render(request, "dashboard/categories.html", {
         "categories": categories

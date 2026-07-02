@@ -29,10 +29,22 @@
         margin-top:30px;
     }
 
-    .service-card{
+        .service-card{
         transition:0.3s;
         border:none;
         border-radius:18px;
+        height:100%;
+    }
+
+    .service-card img{
+        width:200px;
+        height:200px;
+        object-fit:contain;
+        margin:auto;
+    }
+
+    .service-card .btn{
+        margin-top:auto;
     }
 
     .service-card:hover{
@@ -137,13 +149,17 @@
 <div class="mt-5">
 
     <h2 class="fw-bold mb-4 text-center">
-        Popular Services
+        Explore Our Services
     </h2>
+
+    <p class="text-center text-muted mb-5">
+        Find trusted professionals for every household need.
+    </p>
 
     <div class="row g-4">
 
         <!-- CARD -->
-        <div class="col-md-4">
+        <div class="col-lg-3 col-md-6">
             <div class="card service-card shadow-sm p-4 text-center">
 
                 <img src="{% static 'images/plumber.jpg' %}"
@@ -164,7 +180,7 @@
         </div>
 
         <!-- CARD -->
-        <div class="col-md-4">
+        <div class="col-lg-3 col-md-6">
             <div class="card service-card shadow-sm p-4 text-center">
 
                 <img src="{% static 'images/electrician.jpg' %}"
@@ -185,7 +201,7 @@
         </div>
 
         <!-- CARD -->
-        <div class="col-md-4">
+        <div class="col-lg-3 col-md-6">
             <div class="card service-card shadow-sm p-4 text-center">
 
                 <img src="{% static 'images/Carpenter.jpg' %}"
@@ -194,9 +210,168 @@
                 <h4 class="mt-3">Carpenter</h4>
 
                 <p class="text-muted">
-                    iuwgfiuwehfuoweyfwyfoweehfiuwnew whuyewgiuw 
-                    dehfiegwugewiufi
-                    edhwfiwhefiweufhwiefhi.
+                    Furniture assembly, repairs 
+                    and custom woodwork.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/painter1.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">Painter</h4>
+
+                <p class="text-muted">
+                    Interior and Exterior painting services
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/ac.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">AC Technician</h4>
+
+                <p class="text-muted">
+                    Ac installations, servicing and gas refills.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/gardener.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">Gardener</h4>
+
+                <p class="text-muted">
+                    Lawn care, pruning and landscaping services.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/cctv.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">CCTV Installation</h4>
+
+                <p class="text-muted">
+                    Home and office security camera setup.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/pest.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">Pest Control</h4>
+
+                <p class="text-muted">
+                    safe pest, termite and insect treatment.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/mason.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">Mason</h4>
+
+                <p class="text-muted">
+                    Brickwork, tille work and structural repairs.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/cleaning.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">House Cleaning</h4>
+
+                <p class="text-muted">
+                    Deep cleaning for homes and offices.
+                </p>
+
+                <a href="{% url 'service_list' %}"
+                   class="btn btn-primary">
+                    Explore
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card service-card shadow-sm p-4 text-center">
+
+                <img src="{% static 'images/handyman.jpg' %}"
+                     style="height:80px; object-fit:contain;">
+
+                <h4 class="mt-3">Handyman</h4>
+
+                <p class="text-muted">
+                    General household repairs and maintenance.
                 </p>
 
                 <a href="{% url 'service_list' %}"

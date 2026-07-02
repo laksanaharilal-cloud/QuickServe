@@ -1,0 +1,42 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<a href="{% url 'dashboard:user_list' %}"
+   class="btn btn-outline-secondary mb-3">
+    ← Back to Users
+</a>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">Customer Details</h3>
+
+        <p><strong>Username:</strong> {{ user_profile.user.username }}</p>
+
+        <p><strong>Name:</strong> {{ user_profile.name }}</p>
+
+        <p><strong>Email:</strong> {{ user_profile.user.email }}</p>
+
+        <p><strong>Phone:</strong> {{ user_profile.phone }}</p>
+
+        <p><strong>Role:</strong> {{ user_profile.role|title }}</p>
+
+        <p><strong>Joined:</strong> {{ user_profile.created_at }}</p>
+
+        <p>
+            <strong>Status:</strong>
+
+            {% if user_profile.is_blocked %}
+                <span class="badge bg-danger">Blocked</span>
+            {% else %}
+                <span class="badge bg-success">Active</span>
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

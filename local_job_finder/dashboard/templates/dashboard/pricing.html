@@ -2,18 +2,22 @@
 
 {% block content %}
 
-<h3 class="mb-4">Pricing Policy</h3>
+<h3 class="mb-4">Commission Settings</h3>
+
+<p class="text-muted mb-4">
+    Configure the commission percentage and fixed platform fee charged for each service category.
+</p>
 
 <a href="{% url 'dashboard:add_pricing' %}" class="btn btn-primary mb-3">
-    + Add Pricing
+    + Add Commission Rule.
 </a>
 
 <table class="table table-bordered bg-white">
     <thead>
         <tr>
-            <th>Category</th>
-            <th>Commission %</th>
-            <th>Platform Fee</th>
+            <th>Service Category</th>
+            <th>Commission (%)</th>
+            <th>Fixed Platform Fee</th>
             <th>Action</th>
         </tr>
     </thead>
@@ -43,5 +47,10 @@
         {% endfor %}
     </tbody>
 </table>
+
+<div class="alert alert-info mt-3">
+    <strong>Note:</strong> The commission percentage and platform fee will be applied when calculating the platform's earnings for completed bookings.
+</div>
+
 
 {% endblock %}

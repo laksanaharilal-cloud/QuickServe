@@ -39,6 +39,47 @@
         </div>
     </div>
 
+    <!-- BOOKING PROGRESS -->
+    <div class="card shadow-sm mb-4" style="border-radius:12px;">
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-4">
+                Booking Progress
+            </h5>
+
+            <div class="progress" style="height:25px;">
+
+                {% if booking.status == "pending" %}
+                    <div class="progress-bar bg-warning"
+                        style="width:33%;">
+                        Pending
+                    </div>
+
+                {% elif booking.status == "accepted" %}
+                    <div class="progress-bar bg-primary"
+                        style="width:66%;">
+                        Accepted
+                    </div>
+
+                {% elif booking.status == "completed" %}
+                    <div class="progress-bar bg-success"
+                        style="width:100%;">
+                        Completed
+                    </div>
+
+                {% elif booking.status == "cancelled" %}
+                    <div class="progress-bar bg-danger"
+                        style="width:100%;">
+                        Cancelled
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+
     <!-- ACTION BUTTONS -->
     {% if request.user == booking.customer %}
     <div class="mb-4 text-center">
@@ -70,7 +111,6 @@
     <!-- STATUS TIMELINE -->
     <div class="card shadow-sm" style="border-radius:12px;">
         <div class="card-body">
-            <p>Total history count: {{history|length }}</p>
             <h5 class="fw-semibold mb-4">Status Timeline</h5>
 
             <ul class="list-group list-group-flush">
@@ -110,13 +150,13 @@
 
         {% if request.user == booking.provider.user %}
             <a href="{% url 'provider_bookings' %}"
-               class="btn btn-outline-dark">
-               ← Back to Bookings
+            class="btn back-btn px-4">
+                ← Back to Bookings
             </a>
         {% else %}
-            <a href="{% url 'customer_dashboard' %}"
-               class="btn btn-outline-dark">
-               ← Back to Dashboard
+            <a href="{% url 'customer_booking' %}"
+            class="btn back-btn px-4">
+                ← Back to My Bookings
             </a>
         {% endif %}
 

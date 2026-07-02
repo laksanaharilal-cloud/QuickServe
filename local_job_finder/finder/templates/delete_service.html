@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-sm p-4 mx-auto"
+         style="max-width:500px;">
+
+        <h4 class="mb-3">Delete Service</h4>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ service.title }}</strong>?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button class="btn btn-danger">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'my_services' %}"
+               class="btn back-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

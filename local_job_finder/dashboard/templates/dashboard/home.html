@@ -6,48 +6,178 @@
 
 <div class="row g-4">
 
+    <!-- Total Users -->
     <div class="col-md-3">
-        <div class="card p-3 shadow-sm">
-            <h6>Total Users</h6>
-            <h3>{{ total_users }}</h3>
+        <a href="{% url 'dashboard:user_list' %}" class="text-decoration-none text-dark">
+            <div class="card p-3 shadow-sm h-100">
+                <h6>Total Users</h6>
+                <h3>{{ total_users }}</h3>
+            </div>
+        </a>
+    </div>
+
+    <!-- Customers -->
+    <div class="col-md-3">
+        <a href="{% url 'dashboard:user_list' %}" class="text-decoration-none text-dark">
+            <div class="card p-3 shadow-sm h-100">
+                <h6>Customers</h6>
+                <h3>{{ total_customers }}</h3>
+            </div>
+        </a>
+    </div>
+
+    <!-- Providers -->
+    <div class="col-md-3">
+        <a href="{% url 'dashboard:provider_list' %}" class="text-decoration-none text-dark">
+            <div class="card p-3 shadow-sm h-100">
+                <h6>Providers</h6>
+                <h3>{{ total_providers }}</h3>
+            </div>
+        </a>
+    </div>
+
+        <div class="col-md-3">
+            <a href="{% url 'dashboard:provider_list' %}" class="text-decoration-none text-dark">
+
+                <div class="card p-3 shadow-sm h-100
+                    {% if pending_providers > 0 %}
+                        bg-warning text-dark border-warning
+                    {% else %}
+                        border-secondary
+                    {% endif %}">
+
+                    <h6>Pending Providers</h6>
+                    <h3>{{ pending_providers }}</h3>
+
+                </div>
+
+            </a>
+        </div>
+
+    <!-- Total Bookings -->
+    <div class="col-md-3">
+        <a href="{% url 'dashboard:admin_bookings' %}" class="text-decoration-none text-dark">
+            <div class="card p-3 shadow-sm h-100">
+                <h6>Total Bookings</h6>
+                <h3>{{ total_bookings }}</h3>
+            </div>
+        </a>
+    </div>
+
+    <!-- Categories -->
+    <div class="col-md-3">
+        <a href="{% url 'dashboard:category_list' %}" class="text-decoration-none text-dark">
+            <div class="card p-3 shadow-sm h-100">
+                <h6>Categories</h6>
+                <h3>{{ total_categories }}</h3>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm h-100 border-success">
+            <h6>Completed Bookings</h6>
+            <h3>{{ completed_bookings }}</h3>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card p-3 shadow-sm">
-            <h6>Customers</h6>
-            <h3>{{ total_customers }}</h3>
+        <div class="card p-3 shadow-sm h-100 border-warning">
+            <h6>Average Rating</h6>
+            <h3>{{ average_rating }}</h3>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card p-3 shadow-sm">
-            <h6>Providers</h6>
-            <h3>{{ total_providers }}</h3>
-        </div>
-    </div>
+    <a href="{% url 'dashboard:complaint_list' %}"
+       class="text-decoration-none text-dark">
 
-    <div class="col-md-3">
-        <div class="card p-3 shadow-sm bg-warning text-dark">
-            <h6>Pending Providers</h6>
-            <h3>{{ pending_providers }}</h3>
-        </div>
-    </div>
+        <div class="card p-3 shadow-sm h-100 border-danger">
 
-    <div class="col-md-3">
-        <div class="card p-3 shadow-sm">
-            <h6>Total Bookings</h6>
-            <h3>{{ total_bookings }}</h3>
-        </div>
-    </div>
+            <h6>Open Complaints</h6>
 
-    <div class="col-md-3">
-        <div class="card p-3 shadow-sm">
-            <h6>Categories</h6>
-            <h3>{{ total_categories }}</h3>
+            <h3>{{ open_complaints }}</h3>
+
         </div>
-    </div>
+
+    </a>
+</div>
 
 </div>
 
+
+<hr class="my-5">
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h5 class="mb-0">Recent Bookings</h5>
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Provider</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for booking in recent_bookings %}
+
+                <tr>
+
+                    <td>#{{ booking.id }}</td>
+
+                    <td>{{ booking.customer.username }}</td>
+
+                    <td>{{ booking.provider.user.username }}</td>
+
+                    <td>
+
+                        {% if booking.status == "completed" %}
+                            <span class="badge bg-success">Completed</span>
+
+                        {% elif booking.status == "accepted" %}
+                            <span class="badge bg-primary">Accepted</span>
+
+                        {% elif booking.status == "pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+
+                        {% elif booking.status == "cancelled" %}
+                            <span class="badge bg-secondary">Cancelled</span>
+
+                        {% else %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No bookings available.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 {% endblock %}

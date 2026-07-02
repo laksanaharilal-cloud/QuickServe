@@ -133,7 +133,9 @@ def user_login(request):
 
             return redirect("provider_dashboard")
 
-    return render(request, "login.html")
+    return render(request, "login.html",{
+        "hide_global_messages":True,
+    })
 
 @login_required
 def edit_profile(request):
@@ -192,7 +194,13 @@ def customer_dashboard(request):
 def provider_dashboard(request):
 
     provider = ProviderProfile.objects.get(user=request.user)
-
+    # Redirect provider to add their first service
+    if not provider.services.exists():
+        messages.info(
+            request,
+            "Welcome! Please add your first service before customers can receive bookings."
+        )
+        return redirect("add_service")
     bookings = Booking.objects.filter(provider=provider)
 
     notifications = Notification.objects.filter(
@@ -271,21 +279,36 @@ def edit_provider_profile(request):
 
 @login_required
 def add_service(request):
-    provider=ProviderProfile.objects.get(user=request.user)
+    provider = ProviderProfile.objects.get(user=request.user)
 
-    if request.method=="POST":
-        form=ServiceForm(request.POST)
+    # Allow only one service per provider
+    if Service.objects.filter(provider=provider).exists():
+        messages.info(request, "You already have a service. Please edit it instead.")
+        return redirect("my_services")
+
+    # Provider must choose a profession first
+    if not provider.profession:
+        messages.error(request, "Please select your profession in Edit Profile first.")
+        return redirect("edit_provider_profile")
+
+    if request.method == "POST":
+        form = ServiceForm(request.POST)
 
         if form.is_valid():
-            service=form.save(commit=False) #create object but doesnt save yet
-            service.provider=provider
+            service = form.save(commit=False)
+            service.provider = provider
+            service.category = provider.profession
             service.save()
-            return redirect("provider_dashboard")
-        
-    else:
-        form=ServiceForm()
 
-    return render(request,"add_service.html",{"form":form})
+            messages.success(request, "Service added successfully.")
+            return redirect("my_services")
+
+    else:
+        form = ServiceForm()
+
+    return render(request, "add_service.html", {
+        "form": form
+    })
     
 
 def service_list(request):
@@ -334,7 +357,12 @@ def book_service(request, service_id):
 
             if not selected_time_str:
                 messages.error(request, "Please select a time slot")
-                return redirect("book_service", service_id=service.id)
+
+                return render(request, "book_service.html", {
+                    "form": form,
+                    "service": service,
+                    "hide_global_messages":True,
+                })
 
             selected_time = datetime.strptime(selected_time_str, "%H:%M").time()
 
@@ -352,7 +380,11 @@ def book_service(request, service_id):
 
             if not availability.exists():
                 messages.error(request, "Provider not available at this time")
-                return redirect("service_list")
+                return render(request, "book_service.html", {
+                    "form": form,
+                    "service": service,
+                    "hide_global_messages":True,
+                })
 
             # 🔴 STEP 4: Prevent double booking
             existing = Booking.objects.filter(
@@ -363,8 +395,12 @@ def book_service(request, service_id):
 
             if existing.exists():
                 messages.error(request, "Time slot already booked")
-                return redirect("service_list")
-
+                return render(request, "book_service.html", {
+                    "form": form,
+                    "service": service,
+                    "hide_global_messages":True,
+                })
+            
             # ✅ CREATE BOOKING
             booking = form.save(commit=False)
             booking.booking_time = selected_time
@@ -416,17 +452,30 @@ def book_service(request, service_id):
 
     return render(request, "book_service.html", {
         "form": form,
-        "service": service
+        "service": service,
+        "hide_global_messages":True,
     })
 
 @login_required
 def customer_booking(request):
     bookings=Booking.objects.filter(
         customer=request.user
-    ).order_by('created_at')
+    ).prefetch_related('review').order_by('created_at')
 
     return render(request,"customer_booking.html",{
         "bookings":bookings
+    })
+
+@login_required
+def my_services(request):
+    provider = ProviderProfile.objects.get(user=request.user)
+
+    services = Service.objects.filter(
+        provider=provider
+    ).order_by("-created_at")
+
+    return render(request, "my_services.html", {
+        "services": services
     })
 
 def booking_detail(request, id):
@@ -440,7 +489,78 @@ def booking_detail(request, id):
         "booking": booking
     })
 
+def edit_service(request, service_id):
 
+    provider = get_object_or_404(
+        ProviderProfile,
+        user=request.user
+    )
+
+    service = get_object_or_404(
+        Service,
+        id=service_id,
+        provider=provider
+    )
+
+    if request.method == "POST":
+
+        form = ServiceForm(
+            request.POST,
+            instance=service
+        )
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                "Service updated successfully."
+            )
+
+            return redirect("my_services")
+
+    else:
+        form = ServiceForm(instance=service)
+
+    return render(
+        request,
+        "edit_service.html",
+        {
+            "form": form
+        }
+    )
+
+def delete_service(request, service_id):
+
+    provider = get_object_or_404(
+        ProviderProfile,
+        user=request.user
+    )
+
+    service = get_object_or_404(
+        Service,
+        id=service_id,
+        provider=provider
+    )
+
+    if request.method == "POST":
+
+        service.delete()
+
+        messages.success(
+            request,
+            "Service deleted successfully."
+        )
+
+        return redirect("my_services")
+
+    return render(
+        request,
+        "delete_service.html",
+        {
+            "service": service
+        }
+    )
 # @login_required
 # def update_booking_status(request, id, status):
 
@@ -526,8 +646,14 @@ def delete_address(request, id):
 def provider_bookings(request):
     provider=ProviderProfile.objects.get(user=request.user)
 
-    bookings=Booking.objects.filter(provider=provider).order_by('created_at')
+    status = request.GET.get("status")
 
+    bookings = Booking.objects.filter(provider=provider)
+
+    if status:
+        bookings = bookings.filter(status=status)
+
+    bookings = bookings.order_by("-created_at")
     return render(request,"provider_bookings.html",{
         "bookings":bookings
     })
@@ -813,7 +939,7 @@ def edit_work_image(request, id):
         description = request.POST.get("description")
         image.description = description
         image.save()
-        return redirect("upload_work_image")
+        return redirect("upload_work")
 
     return render(request, "edit_work_image.html", {
         "image": image

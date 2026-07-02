@@ -1,0 +1,119 @@
+{% extends "dashboard/admin_base.html" %}
+
+{% block content %}
+
+<a href="{% url 'dashboard:provider_list' %}"
+   class="btn btn-outline-secondary mb-3">
+    ← Back to Providers
+</a>
+<h3 class="mb-4">Provider Details</h3>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <!-- Profile Photo -->
+        <div class="text-center mb-4">
+
+            <img src="{{ provider.profile_photo.url }}"
+                 class="rounded-circle border shadow-sm"
+                 width="180"
+                 height="180"
+                 style="object-fit: cover;">
+
+            <h4 class="mt-3">{{ provider.user.username }}</h4>
+
+        </div>
+
+        <hr>
+
+        <!-- Provider Information -->
+
+        <p><strong>Email:</strong> {{ provider.user.email }}</p>
+
+        <p><strong>Profession:</strong> {{ provider.profession }}</p>
+
+        <p><strong>Service Area:</strong> {{ provider.service_area }}</p>
+
+        <p>
+            <strong>Approval Status:</strong>
+
+            {% if provider.approval_status == "pending" %}
+                <span class="badge bg-warning text-dark">
+                    Pending
+                </span>
+
+            {% elif provider.approval_status == "approved" %}
+                <span class="badge bg-success">
+                    Approved
+                </span>
+
+            {% else %}
+                <span class="badge bg-danger">
+                    Rejected
+                </span>
+            {% endif %}
+        </p>
+
+        <hr>
+
+        <!-- Service Description -->
+
+        <h5>Service Description</h5>
+
+        <p>{{ provider.service_description }}</p>
+
+        <hr>
+
+        <!-- ID Proof -->
+
+        <h5>ID Proof</h5>
+
+        <img src="{{ provider.id_proof.url }}"
+             class="img-fluid border rounded shadow-sm mb-3"
+             style="max-width:500px;">
+
+        <br>
+
+        <a href="{{ provider.id_proof.url }}"
+           target="_blank"
+           class="btn btn-outline-primary btn-sm">
+            View Full ID Proof
+        </a>
+
+    </div>
+
+</div>
+
+<hr>
+
+    {% if provider.approval_status == "pending" %}
+
+    <div class="mt-4">
+
+        <a href="{% url 'dashboard:approve_provider' provider.id %}"
+        class="btn btn-success">
+            ✓ Approve Provider
+        </a>
+
+        <a href="{% url 'dashboard:reject_provider' provider.id %}"
+        class="btn btn-danger">
+            ✗ Reject Provider
+        </a>
+
+    </div>
+
+    {% elif provider.approval_status == "approved" %}
+
+    <div class="alert alert-success mt-4">
+        This provider has already been approved.
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-danger mt-4">
+        This provider has been rejected.
+    </div>
+
+{% endif %}
+{% endblock %}
